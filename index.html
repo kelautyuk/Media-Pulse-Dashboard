@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pulse Dashboard - Vibe Check Edition</title>
+    <!-- Tailwind CSS for high-fidelity responsive utilities -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons for clean aesthetic markers -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            50: '#f7faf7',
+                            100: '#eaf2eb',
+                            200: '#d1e3d3',
+                            300: '#a3c2a5',
+                            400: '#7fae84',
+                            500: '#5b8e62', /* Aesthetic nature green */
+                            600: '#44714b',
+                            700: '#375a3d',
+                            800: '#2d4932',
+                            900: '#253d29',
+                            accent: '#ffb7c5', /* Cute pastel pink */
+                            dark: '#1a2b1d',
+                        }
+                    },
+                    borderRadius: {
+                        '3xl': '1.75rem',
+                        '4xl': '2.5rem',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fcfdfc;
+        }
+        
+        .heading-font {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        /* Glassmorphic custom backgrounds */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        /* Custom Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #eef8f2;
+            border-radius: 99px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c2ecd1;
+            border-radius: 99px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a4dbb7;
+        }
+
+        /* Floating decoration keyframes */
+        @keyframes float-slower {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-15px) scale(1.05); }
+        }
+        @keyframes float-faster {
+            0%, 100% { transform: translateY(0px) scale(1) rotate(0deg); }
+            50% { transform: translateY(12px) scale(0.95) rotate(5deg); }
+        }
+        .animate-float-1 {
+            animation: float-slower 8s ease-in-out infinite;
+        }
+        .animate-float-2 {
+            animation: float-faster 6s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col relative overflow-x-hidden antialiased">
+
+    <!-- Background Blob Decors (Aesthetic "Hiasan" mesh gradient) -->
+    <div class="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-cyber-200/40 blur-3xl pointer-events-none animate-float-1 z-0"></div>
+    <div class="absolute top-[40%] right-[-10%] w-[45vw] h-[45vw] rounded-full bg-cyber-accent/40 blur-3xl pointer-events-none animate-float-2 z-0"></div>
+    <div class="absolute bottom-[-10%] left-[20%] w-[40vw] h-[40vw] rounded-full bg-pink-200/30 blur-3xl pointer-events-none animate-float-1 z-0"></div>
+
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-30 bg-white/75 backdrop-blur-md border-b border-cyber-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="p-3 bg-cyber-100 text-cyber-700 rounded-2xl shadow-inner rotate-3 hover:rotate-0 transition-transform duration-300">
+                    <i data-lucide="sparkles" class="w-6 h-6 text-cyber-600 animate-pulse"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-extrabold tracking-tight text-slate-950 heading-font flex items-center gap-2">
+                        MEDIA PULSE <span class="text-cyber-600 bg-cyber-accent/30 border border-cyber-300 px-3 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider">Vibe Check</span>
+                    </h1>
+                    <p class="text-xs text-cyber-800 font-semibold tracking-wide">AI-Powered Sentiment & Media Risk Intelligence</p>
+                </div>
+            </div>
+            
+            <div class="hidden sm:flex items-center gap-2">
+                <span class="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-bold bg-cyber-100 text-cyber-900 border border-cyber-200 shadow-sm">
+                    <span class="w-2 h-2 mr-2 bg-cyber-500 rounded-full animate-ping"></span>
+                    Sistem Aktif
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 z-10 relative">
+        
+        <!-- Welcome Jumbotron Hero Section -->
+        <div class="mb-10 text-center lg:text-left max-w-3xl">
+            <div class="inline-flex items-center gap-2 bg-cyber-100/80 border border-cyber-200/50 px-3.5 py-1.5 rounded-full text-xs font-bold text-cyber-800 mb-4 shadow-sm">
+                <i data-lucide="zap" class="w-3.5 h-3.5 text-cyber-600"></i>
+                <span>Designed for Modern Brands & Analysts</span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-950 heading-font tracking-tight leading-none mb-3">
+                Bongkar Sentimen & <span class="text-cyber-600 underline decoration-cyber-400 decoration-wavy decoration-2">Vibe Data</span> Kamu!
+            </h2>
+            <p class="text-sm sm:text-base text-slate-600 font-medium leading-relaxed">
+                Salin perbincangan medsos, ketik ulasan, atau masukkan artikel berita. Biarkan AI bertindak sebagai analis senior untuk melacak kepuasan, peluang, dan tanda-tanda risiko dengan elegan.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- Left Side: Config & Input Parameter Panel (5 Cols) -->
+            <section class="lg:col-span-5 space-y-6">
+                
+                <!-- API & Model Config Card -->
+                <div class="glass-card rounded-3xl p-6 shadow-xl shadow-cyber-900/5 hover:shadow-cyber-900/10 transition-shadow relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-cyber-200/30 to-transparent rounded-bl-full pointer-events-none"></div>
+                    
+                    <div class="flex items-center gap-2 pb-4 mb-5 border-b border-cyber-100">
+                        <i data-lucide="key-round" class="w-5 h-5 text-cyber-600 transition-transform group-hover:rotate-12"></i>
+                        <h3 class="font-extrabold text-slate-950 heading-font text-base tracking-wide">Akses Gerbang AI (API)</h3>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <label for="apiKey" class="block text-xs font-bold text-cyber-900 uppercase tracking-wider mb-2">OpenRouter API Key</label>
+                            <div class="relative rounded-2xl shadow-sm">
+                                <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+                                    <i data-lucide="lock" class="h-4 w-4 text-cyber-500"></i>
+                                </div>
+                                <input type="password" id="apiKey" class="block w-full pl-10 pr-11 py-3 text-sm bg-white/90 hover:bg-white border border-cyber-200 focus:ring-4 focus:ring-cyber-300/50 focus:border-cyber-400 rounded-2xl transition-all" placeholder="sk-or-v1-...">
+                                <button type="button" onclick="togglePasswordVisibility()" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-cyber-500 hover:text-cyber-700">
+                                    <i data-lucide="eye" id="eyeIcon" class="h-4.5 w-4.5"></i>
+                                </button>
+                            </div>
+                            <p class="text-[11px] text-cyber-800 font-semibold mt-1.5 flex items-center gap-1">
+                                <i data-lucide="shield-check" class="w-3.5 h-3.5 text-cyber-600"></i> Aman: Kunci disimpan di memori lokal peramban.
+                            </p>
+                        </div>
+
+                        <div>
+                            <label for="modelName" class="block text-xs font-bold text-cyber-900 uppercase tracking-wider mb-2">Model AI</label>
+                            <div class="relative rounded-2xl shadow-sm">
+                                <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+                                    <i data-lucide="cpu" class="h-4 w-4 text-slate-400"></i>
+                                </div>
+                                <input type="text" id="modelName" value="openrouter/free" class="block w-full pl-10 py-3 text-sm bg-white/90 hover:bg-white border border-cyber-200 focus:ring-4 focus:ring-cyber-300/50 focus:border-cyber-400 rounded-2xl transition-all font-mono font-semibold" placeholder="openrouter/free">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Media Input Card -->
+                <div class="glass-card rounded-3xl p-6 shadow-xl shadow-cyber-900/5 hover:shadow-cyber-900/10 transition-shadow relative">
+                    <div class="flex items-center justify-between pb-4 mb-5 border-b border-cyber-100">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="text-quote" class="w-5 h-5 text-cyber-600"></i>
+                            <h3 class="font-extrabold text-slate-950 heading-font text-base tracking-wide">Input Data Mentah</h3>
+                        </div>
+                        <!-- CUTE LOAD SAMPLE BUTTON -->
+                        <button type="button" onclick="loadSampleData()" class="text-xs font-bold text-cyber-900 bg-pink-100 hover:bg-pink-200 border border-pink-300 px-3 py-1.5 rounded-xl transition-all flex items-center gap-1.5 shadow-sm active:scale-95">
+                            <span class="text-sm">🌸</span>
+                            Muat Data Sampel
+                        </button>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="brandName" class="block text-xs font-bold text-cyber-900 uppercase tracking-wider mb-2">Nama Brand / Topik</label>
+                                <input type="text" id="brandName" class="block w-full px-4 py-3 text-sm bg-white/90 hover:bg-white border border-cyber-200 focus:ring-4 focus:ring-cyber-300/50 focus:border-cyber-400 rounded-2xl transition-all font-semibold" placeholder="Misal: Kopi VokaC">
+                            </div>
+                            <div>
+                                <label for="dataSource" class="block text-xs font-bold text-cyber-900 uppercase tracking-wider mb-2">Sumber Data</label>
+                                <select id="dataSource" class="block w-full px-3 py-3 text-sm bg-white/90 hover:bg-white border border-cyber-200 focus:ring-4 focus:ring-cyber-300/50 focus:border-cyber-400 rounded-2xl transition-all font-semibold">
+                                    <option value="Media Sosial Campuran">Semua Platform</option>
+                                    <option value="Twitter / X">Sirkel X / Twitter</option>
+                                    <option value="Instagram & TikTok">Instagram & TikTok</option>
+                                    <option value="Ulasan Google & Peta">Google Maps Review</option>
+                                    <option value="Media Berita Online">Media Berita Online</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label for="mediaData" class="block text-xs font-bold text-cyber-900 uppercase tracking-wider">Teks Perbincangan (Paste di bawah)</label>
+                                <span id="charCount" class="text-[10px] font-bold bg-cyber-100 text-cyber-800 px-2.5 py-0.5 rounded-full border border-cyber-200">0 Karakter</span>
+                            </div>
+                            <textarea id="mediaData" rows="8" class="block w-full px-4 py-3.5 text-sm bg-white/90 hover:bg-white border border-cyber-200 focus:ring-4 focus:ring-cyber-300/50 focus:border-cyber-400 rounded-2xl transition-all placeholder:text-slate-400 font-medium" placeholder="Tempel twit, ulasan pembeli, komentar instagram, curhatan forum, atau isi berita tentang brand kamu..."></textarea>
+                        </div>
+
+                        <!-- Action Submit Button -->
+                        <div class="pt-2">
+                            <button id="analyzeBtn" onclick="runAnalysis()" class="w-full bg-cyber-dark hover:bg-cyber-900 text-cyber-accent hover:text-pink-100 font-extrabold py-4 px-6 rounded-2xl shadow-lg hover:shadow-cyber-400/20 active:scale-[0.98] transition-all duration-150 flex items-center justify-center gap-2.5 border-2 border-cyber-accent/60 heading-font uppercase tracking-wider text-sm">
+                                <i data-lucide="sparkles" class="w-5 h-5 animate-pulse"></i>
+                                <span>Mulai Analisis ✨</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Right Side: Beautiful Visualization Dashboard Panels (7 Cols) -->
+            <section class="lg:col-span-7">
+                
+                <!-- API Connection Error Notification Alert -->
+                <div id="errorAlert" class="hidden bg-rose-50 border-2 border-rose-200 text-rose-900 rounded-3xl p-5 mb-6 shadow-lg animate-bounce">
+                    <div class="flex items-start gap-3.5">
+                        <div class="p-2 bg-rose-100 rounded-xl text-rose-600">
+                            <i data-lucide="alert-triangle" class="w-6 h-6 shrink-0"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-extrabold text-sm uppercase heading-font tracking-wider">Peringatan Sistem</h4>
+                            <p id="errorText" class="text-xs text-rose-800 mt-1 font-medium leading-relaxed">Pastikan API Key Anda valid dan kuota mencukupi.</p>
+                        </div>
+                        <button onclick="dismissError()" class="text-rose-400 hover:text-rose-700 bg-white border border-rose-200 rounded-xl p-1.5 shadow-sm active:scale-95">
+                            <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Placeholder state: Idle waiting for user -->
+                <div id="placeholderCard" class="glass-card rounded-4xl border-2 border-dashed border-cyber-300 p-12 text-center flex flex-col items-center justify-center min-h-[500px] shadow-sm relative overflow-hidden group">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-cyber-100/10 to-transparent pointer-events-none"></div>
+                    <div class="w-20 h-20 bg-pink-100 text-pink-500 rounded-3xl flex items-center justify-center mb-6 border-2 border-pink-200 shadow-md transform group-hover:scale-105 transition-transform duration-300">
+                        <i data-lucide="leaf" class="w-10 h-10"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-slate-950 heading-font tracking-wide">Dapur Analisis Siap Saji</h3>
+                    <p class="text-sm text-slate-500 max-w-sm mt-3 font-medium">
+                        Yuk, isi formulir parameters di sebelah kiri, atau gunakan tombol <span class="font-bold text-pink-500">Muat Data Sampel</span> untuk mencoba.
+                    </p>
+                </div>
+
+                <!-- Loading State with aesthetic animations -->
+                <div id="loadingCard" class="hidden glass-card rounded-4xl p-12 text-center flex flex-col items-center justify-center min-h-[500px] shadow-xl relative overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-br from-cyber-accent/10 via-transparent to-cyber-100/20 pointer-events-none"></div>
+                    
+                    <div class="relative w-24 h-24 mb-8">
+                        <div class="absolute inset-0 bg-cyber-300 rounded-4xl animate-ping opacity-20"></div>
+                        <div class="relative w-24 h-24 bg-pink-200 text-pink-700 rounded-3xl border-2 border-pink-300 flex items-center justify-center shadow-lg">
+                            <i data-lucide="loader-2" class="w-12 h-12 animate-spin"></i>
+                        </div>
+                    </div>
+                    
+                    <h3 class="text-xl font-extrabold text-slate-950 heading-font tracking-wide">Menganalisis Data...</h3>
+                    <p class="text-sm text-slate-600 max-w-md mt-3 font-medium">
+                        AI sedang membaca pola teks, mengekstrak sentimen, menyortir risiko, dan merumuskan resep strategi terbaik buat kamu.
+                    </p>
+                    
+                    <div class="w-full max-w-xs bg-cyber-100/80 rounded-full h-3.5 mt-8 overflow-hidden border border-cyber-200 p-0.5 shadow-inner">
+                        <div id="loadingProgress" class="bg-gradient-to-r from-cyber-500 to-cyber-600 h-2.5 rounded-full shadow-lg transition-all" style="width: 15%"></div>
+                    </div>
+                    <div class="text-[10px] text-cyber-800 font-extrabold uppercase mt-3 tracking-widest animate-pulse">Calculating Core Vibes...</div>
+                </div>
+
+                <!-- Complete Dashboard Result Card -->
+                <div id="resultDashboard" class="hidden space-y-6">
+                    
+                    <!-- KPI Score Panels Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+                        
+                        <!-- Sentiment Radial Meter Card (7 Columns) -->
+                        <div class="md:col-span-7 glass-card rounded-3xl p-6 shadow-md flex flex-col items-center justify-between border border-white relative overflow-hidden group">
+                            <div class="w-full flex items-center justify-between mb-4 border-b border-cyber-100 pb-3">
+                                <span class="text-xs font-bold text-cyber-900 uppercase tracking-widest heading-font">Vibe Check Score</span>
+                                <span id="sentimentBadgeText" class="text-xs font-extrabold px-3 py-1 rounded-full bg-cyber-100 text-cyber-900 border border-cyber-200 shadow-sm">Positif</span>
+                            </div>
+                            
+                            <!-- Custom SVG Circular Dial Gauge -->
+                            <div class="relative flex items-center justify-center my-3">
+                                <svg class="w-40 h-40 transform -rotate-90 filter drop-shadow-[0_4px_12px_rgba(91,142,98,0.25)]">
+                                    <circle cx="80" cy="80" r="70" stroke="#f0fbf5" stroke-width="14" fill="transparent" />
+                                    <circle id="sentimentCircle" cx="80" cy="80" r="70" stroke="#5b8e62" stroke-width="14" fill="transparent" stroke-dasharray="439.8" stroke-dashoffset="110" stroke-linecap="round" class="transition-all duration-1000 ease-out" />
+                                </svg>
+                                <div class="absolute text-center">
+                                    <span id="sentimentValueText" class="text-5xl font-extrabold text-slate-950 heading-font tracking-tight">75%</span>
+                                    <span class="block text-[10px] text-cyber-800 font-bold uppercase mt-1 tracking-wider">Kepuasan</span>
+                                </div>
+                            </div>
+                            
+                            <div class="w-full flex justify-between text-[11px] font-bold text-slate-500 pt-3 border-t border-cyber-100 mt-2">
+                                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-cyber-500 shadow-sm"></span> Positif</span>
+                                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-400 shadow-sm"></span> Netral</span>
+                                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-pink-400 shadow-sm"></span> Negatif</span>
+                            </div>
+                        </div>
+
+                        <!-- Risk Rating Card (5 Columns) -->
+                        <div class="md:col-span-5 glass-card rounded-3xl p-6 shadow-md flex flex-col justify-between border border-white">
+                            <div>
+                                <span class="text-xs font-bold text-cyber-900 uppercase tracking-widest block mb-1.5 heading-font">Indeks Potensi Risiko</span>
+                                <div class="flex items-center gap-2 mt-1">
+                                    <span id="riskLevelBadge" class="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900 border border-amber-300 shadow-sm">
+                                        <span class="w-2.5 h-2.5 mr-1.5 bg-amber-500 rounded-full animate-pulse"></span>
+                                        Sedang
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="my-4 bg-white/50 border border-cyber-100 p-3 rounded-2xl shadow-inner">
+                                <h4 class="text-xs font-bold text-cyber-950 flex items-center gap-1 mb-1">
+                                    <i data-lucide="shield-alert" class="w-3.5 h-3.5 text-cyber-600"></i> Analisis Ancaman:
+                                </h4>
+                                <p id="riskLevelDesc" class="text-xs text-slate-600 leading-relaxed font-semibold">-</p>
+                            </div>
+
+                            <div class="pt-3 border-t border-cyber-100 flex items-center justify-between">
+                                <span class="text-[10px] text-cyber-800 font-extrabold uppercase tracking-wider">Skala Bahaya</span>
+                                <div class="flex gap-1.5">
+                                    <span id="severityDot1" class="w-3 h-3 rounded-full bg-slate-200 shadow-sm"></span>
+                                    <span id="severityDot2" class="w-3 h-3 rounded-full bg-slate-200 shadow-sm"></span>
+                                    <span id="severityDot3" class="w-3 h-3 rounded-full bg-slate-200 shadow-sm"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Executive Summary Card -->
+                    <div class="glass-card rounded-3xl p-6 shadow-md border border-white relative overflow-hidden group">
+                        <div class="absolute top-0 left-0 w-2 h-full bg-cyber-500"></div>
+                        <div class="flex items-center gap-2 pb-3 mb-4 border-b border-cyber-100 pl-2">
+                            <i data-lucide="book-open" class="w-5 h-5 text-cyber-600 transition-transform group-hover:scale-110"></i>
+                            <h3 class="font-extrabold text-slate-950 heading-font text-base tracking-wide">Ringkasan Eksekutif</h3>
+                        </div>
+                        <p id="summaryText" class="text-sm text-slate-700 leading-relaxed font-medium pl-2">
+                            -
+                        </p>
+                    </div>
+
+                    <!-- Core Insights & Visual CSS Bar Chart Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        
+                        <!-- Premium Insight Card -->
+                        <div class="glass-card rounded-3xl p-6 shadow-md border border-white flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-2 pb-3 mb-4 border-b border-cyber-100">
+                                    <i data-lucide="lightbulb" class="w-5 h-5 text-amber-500 animate-pulse"></i>
+                                    <h4 class="font-extrabold text-slate-950 heading-font text-sm tracking-wide">Temuan Utama (Insight)</h4>
+                                </div>
+                                <p id="insightText" class="text-xs text-slate-600 leading-relaxed font-semibold">
+                                    -
+                                </p>
+                            </div>
+                            <div class="mt-5 bg-pink-50 border border-pink-200 rounded-2xl p-4 shadow-sm">
+                                <p class="text-[10px] font-extrabold text-pink-800 uppercase tracking-widest flex items-center gap-1.5 mb-1.5 heading-font">
+                                    <i data-lucide="trending-up" class="w-4 h-4 text-pink-600"></i> Marketing Action Plan
+                                </p>
+                                <p class="text-xs text-pink-950 font-bold">-</p>
+                            </div>
+                        </div>
+
+                        <!-- Theme Frequency Bar Chart (Visual HTML/CSS elements) -->
+                        <div class="glass-card rounded-3xl p-6 shadow-md border border-white">
+                            <div class="flex items-center gap-2 pb-3 mb-4 border-b border-cyber-100">
+                                <i data-lucide="bar-chart-3" class="w-5 h-5 text-cyber-600"></i>
+                                <h4 class="font-extrabold text-slate-950 heading-font text-sm tracking-wide">Tema Paling Sering Muncul</h4>
+                            </div>
+                            
+                            <div id="themesChartContainer" class="space-y-4">
+                                <!-- Generated Dynamically -->
+                                <p class="text-xs text-slate-400 italic">Menunggu data...</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Opportunity vs Concerns Comparison Cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        
+                        <!-- Opportunities Card -->
+                        <div class="bg-cyber-50/90 backdrop-blur-md border border-cyber-200 rounded-3xl p-6 shadow-sm">
+                            <div class="flex items-center gap-2.5 pb-3 mb-4 border-b border-cyber-200/50">
+                                <div class="p-2 bg-cyber-100 text-cyber-800 rounded-xl">
+                                    <i data-lucide="thumbs-up" class="w-4 h-4"></i>
+                                </div>
+                                <h4 class="font-extrabold text-sm text-cyber-950 heading-font tracking-wide">Peluang Taktis (Opportunities)</h4>
+                            </div>
+                            <ul id="opportunitiesList" class="space-y-3.5 text-xs text-slate-700 list-disc pl-4 marker:text-cyber-500 font-semibold leading-relaxed">
+                                <li>-</li>
+                            </ul>
+                        </div>
+
+                        <!-- Concerns Card -->
+                        <div class="bg-pink-50/90 backdrop-blur-md border border-pink-200 rounded-3xl p-6 shadow-sm">
+                            <div class="flex items-center gap-2.5 pb-3 mb-4 border-b border-pink-200/50">
+                                <div class="p-2 bg-pink-100 text-pink-800 rounded-xl">
+                                    <i data-lucide="alert-octagon" class="w-4 h-4"></i>
+                                </div>
+                                <h4 class="font-extrabold text-sm text-pink-950 heading-font tracking-wide">Keluhan Audiens (Concerns)</h4>
+                            </div>
+                            <ul id="concernsList" class="space-y-3.5 text-xs text-slate-700 list-disc pl-4 marker:text-pink-400 font-semibold leading-relaxed">
+                                <li>-</li>
+                            </ul>
+                        </div>
+
+                    </div>
+
+                    <!-- Recommended Actions with Priority Badges -->
+                    <div class="glass-card rounded-3xl p-6 shadow-md border border-white">
+                        <div class="flex items-center gap-2 pb-3 mb-5 border-b border-cyber-100">
+                            <i data-lucide="check-square" class="w-5 h-5 text-cyber-600"></i>
+                            <h3 class="font-extrabold text-slate-950 heading-font text-base tracking-wide">Rekomendasi Langkah Taktis</h3>
+                        </div>
+                        
+                        <div id="actionsContainer" class="divide-y divide-cyber-100/60">
+                            <!-- Generated Dynamically -->
+                            <p class="text-xs text-slate-400 italic py-2">-</p>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Action: Copy/Export Report -->
+                    <div class="flex justify-end pt-2">
+                        <button onclick="copyGeneratedReport()" class="bg-cyber-dark hover:bg-cyber-900 text-cyber-accent hover:text-white font-extrabold py-4 px-8 rounded-2xl shadow-lg transition-all duration-150 flex items-center gap-2.5 heading-font uppercase tracking-wider text-sm border-2 border-cyber-accent/40 active:scale-95">
+                            <i data-lucide="copy" class="w-4.5 h-4.5"></i>
+                            <span>Salin Laporan Lengkap 🚀</span>
+                        </button>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-cyber-dark text-slate-400 border-t border-cyber-900 py-10 mt-16 z-10 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-2.5">
+                <div class="p-2 bg-cyber-900 text-cyber-accent rounded-xl">
+                    <i data-lucide="sparkles" class="w-5 h-5"></i>
+                </div>
+                <span class="text-xs font-extrabold text-white tracking-widest heading-font uppercase">Media Pulse &copy; 2026</span>
+            </div>
+            <p class="text-xs text-cyber-200/50 font-medium">Bongkar sentimen audiens dengan mulus dan estetik memakai kecerdasan buatan.</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notifications system -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-cyber-dark text-white border-2 border-cyber-400 px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-2.5 text-xs font-bold">
+        <i data-lucide="check-circle" class="w-5 h-5 text-cyber-accent"></i>
+        <span id="toastMsg">Salin berhasil</span>
+    </div>
+
+    <!-- Script Block -->
+    <script>
+        // Track the current analytical report JSON
+        let rawGeneratedReport = null;
+
+        // Estetik Fictional Sample Data for Kopi VokaC
+        const sampleKopiVokaC = {
+            brandName: "Kopi VokaC",
+            dataSource: "Media Sosial Campuran",
+            dataText: `[Twitter] @kopilover99: Gila sih, Kopi Aren dari Kopi VokaC emang nagih banget! Kopinya strong tapi gak bikin lambung bergejolak. 9/10!
+[Instagram] @vanyas_tasty: Nyobain Kopi VokaC Cabang Tebet. Tempatnya estetik parah, tapi antrinya ampun deh pas jam makan siang. Untung rasanya konsisten enak.
+[TikTok] @jajan_terus: Review Kopi VokaC! Creamy bgt guys, tapi kemanisan buat seleraku. Next time bakal minta less sugar. Oya, sedotannya udah pake paper straw, mantap green movement-nya!
+[Google Maps Review] Budi Santoso (Bintang 4): Kopinya enak, harganya lumayan premium dibanding kompetitor sebelah tapi worth it dengan rasanya. Cuma tolong dong adain opsi susu oat/almond buat yang lactose intolerant.
+[Twitter] @tech_bro_jkt: Kerja dari cafe Kopi VokaC tadi siang, wifinya kenceng bgt, AC dingin, dan kopinya bener-bener bikin melek. Recommended buat WFC!
+[Forums] Kaskus Thread "Rekomendasi Kopi Lokal 2026": Kopi VokaC lagi naik daun nih di Jakarta Selatan. Ada isu stock biji kopi arabica mereka sempat agak telat minggu lalu gara-gara cuaca di Toraja, tapi sekarang udah aman lagi kayaknya.`
+        };
+
+        // Initialize Lucide icons on DOM Load
+        window.onload = function () {
+            lucide.createIcons();
+            
+            // Register character counter for the textarea
+            const mediaTextarea = document.getElementById('mediaData');
+            const charCounter = document.getElementById('charCount');
+            mediaTextarea.addEventListener('input', () => {
+                charCounter.innerText = `${mediaTextarea.value.length} Karakter`;
+            });
+
+            // Try to prefill API key if saved in localstorage
+            const savedKey = localStorage.getItem('openrouter_apikey');
+            if (savedKey) {
+                document.getElementById('apiKey').value = savedKey;
+            }
+        };
+
+        // Hide or Show password fields
+        function togglePasswordVisibility() {
+            const apiField = document.getElementById('apiKey');
+            const eyeIcon = document.getElementById('eyeIcon');
+            if (apiField.type === "password") {
+                apiField.type = "text";
+                eyeIcon.setAttribute('data-lucide', 'eye-off');
+            } else {
+                apiField.type = "password";
+                eyeIcon.setAttribute('data-lucide', 'eye');
+            }
+            lucide.createIcons();
+        }
+
+        // Show standard Toast notification
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMsg');
+            toastMsg.innerText = message;
+            
+            // Adjust styles if error
+            if (isError) {
+                toast.classList.replace('bg-cyber-dark', 'bg-pink-900');
+                toast.classList.replace('border-cyber-400', 'border-pink-400');
+            } else {
+                toast.classList.replace('bg-pink-900', 'bg-cyber-dark');
+                toast.classList.replace('border-pink-400', 'border-cyber-400');
+            }
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // Dismiss API Error notification banner
+        function dismissError() {
+            document.getElementById('errorAlert').classList.add('hidden');
+        }
+
+        // Action: Load Mock Data
+        function loadSampleData() {
+            document.getElementById('brandName').value = sampleKopiVokaC.brandName;
+            document.getElementById('dataSource').value = sampleKopiVokaC.dataSource;
+            
+            const textarea = document.getElementById('mediaData');
+            textarea.value = sampleKopiVokaC.dataText;
+            document.getElementById('charCount').innerText = `${sampleKopiVokaC.dataText.length} Karakter`;
+            
+            showToast("Bahan Data berhasil dimuat!");
+        }
+
+        // AI System Prompt & Core Instruction (Senior Analyst Persona in Indonesian)
+        function constructPrompt(brand, source, text) {
+            return {
+                system: `Anda adalah Senior Social Media Intelligence Analyst ahli berskala internasional yang mahir menganalisis vibes, kepuasan pelanggan, dan mitigasi krisis korporat. Tugas Anda adalah melakukan analisis mendalam mengenai data media mentah yang diberikan oleh pengguna.
+Sajikan laporan dalam format JSON murni yang terstruktur. Jangan menulis kalimat pengantar, penutup, atau markup markdown selain blok JSON.
+
+Pastikan struktur JSON yang dihasilkan persis seperti template di bawah ini:
+{
+  "sentimentScore": <Angka antara 0 hingga 100>,
+  "sentimentLabel": "<Sangat Positif | Positif | Netral | Negatif | Sangat Negatif>",
+  "riskLevel": "<Rendah | Sedang | Tinggi>",
+  "riskReason": "<Satu kalimat singkat yang mendalam tentang risiko terbesar miring atau operasional>",
+  "severityScale": <Angka 1 sampai 3, mewakili level risiko rendah, sedang, tinggi>,
+  "executiveSummary": "<Gambarkan ringkasan eksekutif menyeluruh seputar sentimen dan performa dalam 3-4 kalimat dalam Bahasa Indonesia>",
+  "keyInsight": "<Satu temuan berharga paling krusial bagi kelangsungan strategi bisnis>",
+  "marketingSuggestion": "<Satu saran kampanye pemasaran praktis berbasis temuan sentimen positif>",
+  "topThemes": [
+    {"theme": "<Nama Tema 1>", "frequency": <Persentase 1-100>},
+    {"theme": "<Nama Tema 2>", "frequency": <Persentase 1-100>},
+    {"theme": "<Nama Tema 3>", "frequency": <Persentase 1-100>},
+    {"theme": "<Nama Tema 4>", "frequency": <Persentase 1-100>}
+  ],
+  "audienceConcerns": [
+    "<Masalah/keluhan penonton 1>",
+    "<Masalah/keluhan penonton 2>",
+    "<Masalah/keluhan penonton 3>"
+  ],
+  "opportunities": [
+    "<Peluang taktis 1>",
+    "<Peluang taktis 2>",
+    "<Peluang taktis 3>"
+  ],
+  "recommendedActions": [
+    {"action": "<Aksi taktis yang diusulkan 1>", "priority": "<High | Medium | Low>"},
+    {"action": "<Aksi taktis yang diusulkan 2>", "priority": "<High | Medium | Low>"},
+    {"action": "<Aksi taktis yang diusulkan 3>", "priority": "<High | Medium | Low>"}
+  ]
+}`,
+                user: `Berikut adalah data media untuk dianalisis:
+Brand/Topik: ${brand}
+Sumber Data: ${source}
+Konten Data Media:
+${text}`
+            };
+        }
+
+        // Core API Caller with Exponential Backoff
+        async function fetchAnalysisFromOpenRouter(apiKey, model, systemPrompt, userPrompt) {
+            const endpoint = "https://openrouter.ai/api/v1/chat/completions";
+            const payload = {
+                model: model || "openrouter/free",
+                messages: [
+                    { role: "system", content: systemPrompt },
+                    { role: "user", content: userPrompt }
+                ],
+                response_format: { type: "json_object" }
+            };
+
+            const maxRetries = 5;
+            let delay = 1000;
+
+            for (let attempt = 1; attempt <= maxRetries; attempt++) {
+                try {
+                    const response = await fetch(endpoint, {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "Authorization": `Bearer ${apiKey}`,
+                            "HTTP-Referer": window.location.href,
+                            "X-Title": "Media Pulse Dashboard"
+                        },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        const errData = await response.json().catch(() => ({}));
+                        throw new Error(errData?.error?.message || `HTTP error! status: ${response.status}`);
+                    }
+
+                    const data = await response.json();
+                    return data;
+                } catch (error) {
+                    if (attempt === maxRetries) {
+                        throw error;
+                    }
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    delay *= 2;
+                }
+            }
+        }
+
+        // Main logic flow runner
+        async function runAnalysis() {
+            const apiKey = document.getElementById('apiKey').value.trim();
+            const modelName = document.getElementById('modelName').value.trim();
+            const brandName = document.getElementById('brandName').value.trim();
+            const dataSource = document.getElementById('dataSource').value;
+            const mediaDataText = document.getElementById('mediaData').value.trim();
+
+            // Client Validation Checks
+            if (!apiKey) {
+                showValidationError("Kunci API OpenRouter jangan lupa diisi!");
+                return;
+            }
+            if (!brandName) {
+                showValidationError("Nama brand/topik jangan lupa ditulis!");
+                return;
+            }
+            if (!mediaDataText) {
+                showValidationError("Salin dan tempel dulu beberapa obrolan data media Anda!");
+                return;
+            }
+
+            // Save key in localStorage for convenience
+            localStorage.setItem('openrouter_apikey', apiKey);
+
+            // Hide normal view and show animated loader
+            dismissError();
+            document.getElementById('placeholderCard').classList.add('hidden');
+            document.getElementById('resultDashboard').classList.add('hidden');
+            
+            const loadingCard = document.getElementById('loadingCard');
+            loadingCard.classList.remove('hidden');
+
+            // Simulate progress bar in loading card
+            let progress = 10;
+            const progressEl = document.getElementById('loadingProgress');
+            const progressInterval = setInterval(() => {
+                if (progress < 90) {
+                    progress += 8;
+                    progressEl.style.width = `${progress}%`;
+                }
+            }, 600);
+
+            try {
+                const promptPair = constructPrompt(brandName, dataSource, mediaDataText);
+                
+                // Fetch AI output
+                const aiResult = await fetchAnalysisFromOpenRouter(apiKey, modelName, promptPair.system, promptPair.user);
+                
+                clearInterval(progressInterval);
+                progressEl.style.width = "100%";
+
+                const contentText = aiResult.choices?.[0]?.message?.content;
+                if (!contentText) {
+                    throw new Error("Respons AI kosong atau tidak terstruktur dengan baik.");
+                }
+
+                // Parse standard JSON
+                const parsedJSON = JSON.parse(contentText);
+                rawGeneratedReport = parsedJSON; // save global pointer for export
+
+                // Build and Render the UI components
+                renderVisualDashboard(parsedJSON);
+
+                // Scroll smoothly to output
+                setTimeout(() => {
+                    loadingCard.classList.add('hidden');
+                    const dashboard = document.getElementById('resultDashboard');
+                    dashboard.classList.remove('hidden');
+                    dashboard.scrollIntoView({ behavior: 'smooth' });
+                }, 400);
+
+            } catch (error) {
+                clearInterval(progressInterval);
+                loadingCard.classList.add('hidden');
+                document.getElementById('placeholderCard').classList.remove('hidden');
+                
+                // Display error
+                const errorAlert = document.getElementById('errorAlert');
+                const errorText = document.getElementById('errorText');
+                errorText.innerText = error.message || "Gagal mengumpulkan data dari OpenRouter API. Harap periksa kunci API Anda.";
+                errorAlert.classList.remove('hidden');
+                errorAlert.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Show user friendly input missing warning
+        function showValidationError(message) {
+            showToast(message, true);
+        }
+
+        // Render function: Map parsed JSON values to beautifully styled HTML/CSS nodes
+        function renderVisualDashboard(data) {
+            // 1. Sentiment Score circular SVG mapping
+            const score = Math.min(Math.max(parseInt(data.sentimentScore) || 50, 0), 100);
+            const label = data.sentimentLabel || "Netral";
+            document.getElementById('sentimentValueText').innerText = `${score}%`;
+            document.getElementById('sentimentBadgeText').innerText = label;
+
+            // Compute SVG circle stroke offsets
+            const circle = document.getElementById('sentimentCircle');
+            const maxOffset = 439.8; // stroke-dasharray (r=70 => 2 * pi * 70)
+            const offset = maxOffset - (maxOffset * score) / 100;
+            circle.style.strokeDashoffset = offset;
+
+            // Change sentiment stroke color base on score
+            if (score >= 70) {
+                circle.setAttribute('stroke', '#5b8e62'); // nature green
+                document.getElementById('sentimentBadgeText').className = "text-xs font-extrabold px-3.5 py-1 rounded-full bg-cyber-100 text-cyber-800 border border-cyber-300 shadow-sm";
+            } else if (score >= 45) {
+                circle.setAttribute('stroke', '#ca8a04'); // yellow-600
+                document.getElementById('sentimentBadgeText').className = "text-xs font-extrabold px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-300 shadow-sm";
+            } else {
+                circle.setAttribute('stroke', '#f472b6'); // pink-400
+                document.getElementById('sentimentBadgeText').className = "text-xs font-extrabold px-3.5 py-1 rounded-full bg-pink-100 text-pink-800 border border-pink-300 shadow-sm";
+            }
+
+            // 2. Risk Indicators
+            const riskLevel = data.riskLevel || "Sedang";
+            const riskReason = data.riskReason || "Tidak ada temuan anomali risiko mendesak.";
+            const severityScale = parseInt(data.severityScale) || 2; // 1-3
+
+            const riskBadge = document.getElementById('riskLevelBadge');
+            riskBadge.innerHTML = `<span class="w-2.5 h-2.5 mr-2 rounded-full ${
+                riskLevel === 'Tinggi' ? 'bg-pink-400 animate-ping' : riskLevel === 'Sedang' ? 'bg-amber-500' : 'bg-cyber-500'
+            }"></span>${riskLevel}`;
+
+            if (riskLevel === 'Tinggi') {
+                riskBadge.className = "inline-flex items-center px-3.5 py-1 rounded-full text-xs font-extrabold bg-pink-100 text-pink-800 border border-pink-200 shadow-sm";
+            } else if (riskLevel === 'Sedang') {
+                riskBadge.className = "inline-flex items-center px-3.5 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800 border border-amber-200 shadow-sm";
+            } else {
+                riskBadge.className = "inline-flex items-center px-3.5 py-1 rounded-full text-xs font-extrabold bg-cyber-100 text-cyber-800 border border-cyber-200 shadow-sm";
+            }
+
+            document.getElementById('riskLevelDesc').innerText = riskReason;
+
+            // Reset scale indicators dots
+            for (let i = 1; i <= 3; i++) {
+                const dot = document.getElementById(`severityDot${i}`);
+                dot.className = "w-3 h-3 rounded-full bg-slate-200 shadow-sm";
+            }
+            // Fill based on scale
+            for (let i = 1; i <= severityScale; i++) {
+                const dot = document.getElementById(`severityDot${i}`);
+                if (riskLevel === 'Tinggi') dot.className = "w-3 h-3 rounded-full bg-pink-400 shadow-md";
+                else if (riskLevel === 'Sedang') dot.className = "w-3 h-3 rounded-full bg-amber-500 shadow-md";
+                else dot.className = "w-3 h-3 rounded-full bg-cyber-500 shadow-md";
+            }
+
+            // 3. Summaries & Insights
+            document.getElementById('summaryText').innerText = data.executiveSummary || "Ringkasan eksekutif belum tersedia.";
+            
+            // Insight box with marketing suggest highlight
+            document.getElementById('insightText').innerText = data.keyInsight || "Insight kunci belum diproses.";
+            const suggestion = data.marketingSuggestion || "Rilis taktik promosi kontekstual.";
+            
+            // Update marketing segment suggestions card
+            const insightBoxParent = document.getElementById('insightText').parentNode.parentNode;
+            const footerBox = insightBoxParent.querySelector('.bg-pink-50 p.text-xs');
+            if (footerBox) {
+                footerBox.innerText = suggestion;
+            }
+
+            // 4. Themes Frequency bar chart construction
+            const chartContainer = document.getElementById('themesChartContainer');
+            chartContainer.innerHTML = ''; // clear initial content
+
+            const themes = data.topThemes || [];
+            if (themes.length === 0) {
+                chartContainer.innerHTML = '<p class="text-xs text-slate-400 italic">Data frekuensi tema tidak ditemukan.</p>';
+            } else {
+                themes.forEach(item => {
+                    const pct = Math.min(Math.max(parseInt(item.frequency) || 40, 5), 100);
+                    
+                    const barGroup = document.createElement('div');
+                    barGroup.className = "space-y-1.5";
+                    barGroup.innerHTML = `
+                        <div class="flex justify-between text-xs font-bold text-slate-700">
+                            <span class="truncate pr-4">${item.theme}</span>
+                            <span>${pct}%</span>
+                        </div>
+                        <div class="w-full bg-cyber-100/60 h-3 rounded-full overflow-hidden p-0.5 border border-cyber-200">
+                            <div class="bg-gradient-to-r from-cyber-500 to-cyber-600 h-2 rounded-full transition-all duration-1000 shadow-sm" style="width: 0%" data-target-width="${pct}%"></div>
+                        </div>
+                    `;
+                    chartContainer.appendChild(barGroup);
+                });
+
+                // Trigger smooth width animations
+                setTimeout(() => {
+                    chartContainer.querySelectorAll('[data-target-width]').forEach(el => {
+                        el.style.width = el.getAttribute('data-target-width');
+                    });
+                }, 100);
+            }
+
+            // 5. Opportunities mapping
+            const oppsList = document.getElementById('opportunitiesList');
+            oppsList.innerHTML = '';
+            const opps = data.opportunities || [];
+            if (opps.length === 0) {
+                oppsList.innerHTML = '<li>Belum ada peluang strategis terdeteksi.</li>';
+            } else {
+                opps.forEach(o => {
+                    const li = document.createElement('li');
+                    li.className = "relative pl-1";
+                    li.innerText = o;
+                    oppsList.appendChild(li);
+                });
+            }
+
+            // 6. Concerns mapping
+            const concernsList = document.getElementById('concernsList');
+            concernsList.innerHTML = '';
+            const concerns = data.audienceConcerns || [];
+            if (concerns.length === 0) {
+                concernsList.innerHTML = '<li>Tidak ada komplain khalayak yang menonjol.</li>';
+            } else {
+                concerns.forEach(c => {
+                    const li = document.createElement('li');
+                    li.className = "relative pl-1";
+                    li.innerText = c;
+                    concernsList.appendChild(li);
+                });
+            }
+
+            // 7. Actions with priority badge coloring
+            const actionsContainer = document.getElementById('actionsContainer');
+            actionsContainer.innerHTML = '';
+            const actions = data.recommendedActions || [];
+            if (actions.length === 0) {
+                actionsContainer.innerHTML = '<p class="text-xs text-slate-400 italic py-2">Belum ada aksi rekomendasi taktis.</p>';
+            } else {
+                actions.forEach(act => {
+                    const actRow = document.createElement('div');
+                    actRow.className = "py-4 flex items-start justify-between gap-4";
+                    
+                    let badgeClass = "bg-slate-100 text-slate-850 border border-slate-200";
+                    if (act.priority?.toLowerCase() === 'high') {
+                        badgeClass = "bg-pink-100 text-pink-800 border border-pink-300 shadow-sm font-extrabold";
+                    } else if (act.priority?.toLowerCase() === 'medium') {
+                        badgeClass = "bg-amber-100 text-amber-900 border border-amber-300 shadow-sm font-extrabold";
+                    } else if (act.priority?.toLowerCase() === 'low') {
+                        badgeClass = "bg-cyber-100 text-cyber-900 border border-cyber-300 shadow-sm font-extrabold";
+                    }
+
+                    actRow.innerHTML = `
+                        <div class="space-y-0.5 flex-1 pr-2">
+                            <p class="text-xs font-bold text-slate-800 leading-relaxed">${act.action}</p>
+                        </div>
+                        <span class="px-3 py-1 rounded-xl text-[10px] font-extrabold uppercase shrink-0 ${badgeClass}">${act.priority || 'Low'}</span>
+                    `;
+                    actionsContainer.appendChild(actRow);
+                });
+            }
+        }
+
+        // Action: Copy text formatted report inside user's clipboard
+        function copyGeneratedReport() {
+            if (!rawGeneratedReport) {
+                showToast("Tidak ada laporan aktif untuk disalin.", true);
+                return;
+            }
+
+            const brand = document.getElementById('brandName').value;
+            const source = document.getElementById('dataSource').value;
+
+            // Beautifully formatted plain-text report
+            let textOutput = `================================================
+MEDIA PULSE ANALYSIS REPORT: ${brand.toUpperCase()}
+================================================
+Platform Sumber: ${source}
+Tanggal Analisis: ${new Date().toLocaleDateString('id-ID')}
+
+1. METRIK KPI UTAMA
+------------------------------------------------
+- Skor Sentimen Positif : ${rawGeneratedReport.sentimentScore}% (${rawGeneratedReport.sentimentLabel})
+- Indeks Tingkat Risiko : ${rawGeneratedReport.riskLevel}
+- Faktor Ancaman Utama  : ${rawGeneratedReport.riskReason}
+
+2. RINGKASAN EKSEKUTIF
+------------------------------------------------
+${rawGeneratedReport.executiveSummary}
+
+3. INSIGHT KUNCI & PEMASARAN
+------------------------------------------------
+- Temuan Utama: ${rawGeneratedReport.keyInsight}
+- Ide Pemasaran: ${rawGeneratedReport.marketingSuggestion}
+
+4. TEMA FREKUENSI UTAMA
+------------------------------------------------
+${(rawGeneratedReport.topThemes || []).map(t => `- ${t.theme} (${t.frequency}%)`).join('\n')}
+
+5. PELUANG TAKTIS
+------------------------------------------------
+${(rawGeneratedReport.opportunities || []).map(o => `- [PELUANG] ${o}`).join('\n')}
+
+6. KEKHAWATIRAN AUDIENS (CONCERNS)
+------------------------------------------------
+${(rawGeneratedReport.audienceConcerns || []).map(c => `- [KELUHAN] ${c}`).join('\n')}
+
+7. AKSI REKOMENDASI TERPRIORITAS
+------------------------------------------------
+${(rawGeneratedReport.recommendedActions || []).map(a => `- [${a.priority.toUpperCase()}] ${a.action}`).join('\n')}
+
+================================================
+Generated automatically by Media Pulse Dashboard.
+`;
+
+            // Standard Clipboard Writing Fallback Mechanism for IFrame Safety
+            try {
+                // Try modern API
+                navigator.clipboard.writeText(textOutput)
+                    .then(() => {
+                        showToast("Laporan lengkap berhasil disalin ke papan klip!");
+                    })
+                    .catch(() => {
+                        fallbackCopyText(textOutput);
+                    });
+            } catch (err) {
+                fallbackCopyText(textOutput);
+            }
+        }
+
+        // Fallback for document.execCommand inside strict iframe preview sandbox
+        function fallbackCopyText(text) {
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            textArea.style.top = "0";
+            textArea.style.left = "0";
+            textArea.style.position = "fixed";
+            textArea.style.opacity = "0";
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    showToast("Laporan lengkap disalin (fallback mode)!");
+                } else {
+                    showToast("Gagal menyalin teks laporan.", true);
+                }
+            } catch (err) {
+                showToast("Gagal menyalin: " + err.message, true);
+            }
+            document.body.removeChild(textArea);
+        }
+    </script>
+</body>
+</html>
